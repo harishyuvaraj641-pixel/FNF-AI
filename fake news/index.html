@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNF AI – Fake News Fighter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <h1 class="logo-title">FNF AI</h1>
+                <h2 class="logo-subtitle">Fake News Fighter</h2>
+                <p class="login-subtitle">Detect Fake News & Scam Schemes Instantly</p>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Login & Analyze News</button>
+                </form>
+
+                <div class="signin-helper">
+                    <h3>Offline AI</h3>
+                    <p>Offline AI that tells fake news, prevention, and security measures.</p>
+                    <div id="signinChatMessages" class="signin-chat-messages"></div>
+                </div>
+
+                <div class="signin-iframe-control">
+                    <button id="openSmallAiApp" class="signin-open-app-btn">Open AI App Window</button>
+                </div>
+
+                <div id="signinAiWindow" class="signin-ai-window hidden">
+                    <div class="ai-window-header">
+                        <span>Offline AI App</span>
+                        <button id="closeAiWindow" type="button" class="ai-window-close">×</button>
+                    </div>
+                    <iframe src="http://127.0.0.1:8501" title="Offline AI Assistant" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANALYZER PAGE -->
+    <div id="analyzerPage" class="page">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>FNF AI</h1>
+                    <span>Fake News Fighter</span>
+                </div>
+                <button id="themeToggle" class="theme-toggle" title="Toggle Dark/Light Mode">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Analyze News & Government Schemes</h1>
+                <p>Paste any news article, WhatsApp forward, or government scheme message to get instant AI-powered analysis</p>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-container">
+                <textarea id="newsInput" placeholder="Paste news article, WhatsApp forward, or government scheme message here..." rows="8"></textarea>
+                <button id="analyzeBtn" class="analyze-btn">🔍 Analyze with AI</button>
+            </div>
+        </section>
+
+        <!-- Results Section (Hidden initially) -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="results-container">
+                <!-- Verdict Card -->
+                <div class="result-card verdict-card">
+                    <div class="verdict-icon" id="verdictIcon">✅</div>
+                    <h3 id="verdictText">Real News</h3>
+                    <p id="verdictSubtext">This appears to be legitimate news</p>
+                </div>
+
+                <!-- Confidence Score -->
+                <div class="result-card confidence-card">
+                    <h3>Confidence Score</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="confidenceFill"></div>
+                        </div>
+                        <span id="confidencePercent" class="confidence-percent">95%</span>
+                    </div>
+                </div>
+
+                <!-- Key Indicators -->
+                <div class="result-card indicators-card">
+                    <h3>Key Indicators</h3>
+                    <ul id="indicatorsList">
+                        <!-- Dynamic indicators -->
+                    </ul>
+                </div>
+
+                <!-- News Verification -->
+                <div class="result-card news-card">
+                    <h3>News Verification Summary</h3>
+                    <div id="relatedNews">
+                        <!-- Dynamic news results -->
+                    </div>
+                </div>
+
+                <!-- Safety Advice -->
+                <div class="result-card advice-card">
+                    <h3>Safety Advice</h3>
+                    <div id="adviceList">
+                        <!-- Dynamic advice -->
+                    </div>
+                </div>
+
+                <button id="analyzeAgainBtn" class="analyze-again-btn">Analyze Another Article</button>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-spinner"></div>
+            <p>AI Analyzing... Please wait</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNF AI - Fake News Fighter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>FNF AI</h1>
+            </div>
+            <p class="subtitle">Fake News Fighter - AI Cyber Defense Platform</p>
+            <p style="max-width: 860px; margin: 8px auto 0; color: #c9dfff; opacity: 0.95; font-size: 1rem; line-height: 1.5;">
+                Industry-grade intelligence suite combining deepfake detection, news verification, and URL threat scanning. Built for security analysts, researchers, and rapid response teams.
+            </p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <a href="/" class="nav-item active">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <button id="themeToggleButton" class="nav-item" style="border:none; background:transparent; cursor:pointer;">
+                <i class="fas fa-moon"></i> Toggle Dark Mode
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Stats Row -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-chart-line stat-icon"></i>
+                    <div>
+                        <h3>3</h3>
+                        <p>AI Tools</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bolt stat-icon"></i>
+                    <div>
+                        <h3>Real-time</h3>
+                        <p>Detection</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shield-virus stat-icon"></i>
+                    <div>
+                        <h3>100%</h3>
+                        <p>Privacy</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Grid -->
+            <section class="tools-section">
+                <h2 class="section-title">AI Detection Tools</h2>
+                <div class="tools-grid">
+                    <!-- Deepfake Detector -->
+                    <a href="/deepfake" class="tool-card deepfake-card">
+                        <div class="card-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Deepfake Detector</h3>
+                        <p>Analyze images and video for deepfake artifacts in seconds.</p>
+                        <div class="card-footer">
+                            <span class="status-badge online">Ready</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <!-- Fake News Detector -->
+                    <a href="/fake-news" class="tool-card news-card">
+                        <div class="card-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Fake News Detector</h3>
+                        <p>Evaluate text authenticity, flag misinformation, and surface sources.</p>
+                        <div class="card-footer">
+                            <span class="status-badge online">Ready</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <!-- URL Scanner -->
+                    <a href="/fake-url" class="tool-card url-card">
+                        <div class="card-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h3>Fake URL Scanner</h3>
+                        <p>Scan links for phishing, malware, and suspicious behavior.</p>
+                        <div class="card-footer">
+                            <span class="status-badge online">Ready</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 FNF AI Built by karthikeyan,Tamilselvan,Harish yuvaraj.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add hover animations
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Theme toggle button (light/dark)
+        const themeToggle = document.getElementById('themeToggleButton');
+        themeToggle?.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            themeToggle.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i> Light Mode' : '<i class="fas fa-moon"></i> Dark Mode';
+        });
+
+        // Loading animation for deepfake
+        document.querySelector('.deepfake-card')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            const card = e.currentTarget;
+            card.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i><p>Launching AI Server...</p></div>';
+            setTimeout(() => {
+                window.location.href = '/deepfake';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
